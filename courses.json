@@ -18,6 +18,12 @@
       "config": "lessons/flappy-bird/course.json",
       "game": "lessons/flappy-bird/game.html",
       "tutorial": "lessons/flappy-bird/tutorial.html"
+    },
+    {
+      "id": "xmas-shooter",
+      "config": "lessons/xmas-shooter/course.json",
+      "game": "lessons/xmas-shooter/game.html",
+      "tutorial": "lessons/xmas-shooter/tutorial.html"
     }
   ]
 }

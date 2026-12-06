@@ -39,6 +39,33 @@ export function renderDiagram(d,resolve){
   const values=`<div class="diagram-values"><span><small>${esc(d.variable)}</small><strong>${esc(d.before)}</strong></span><b aria-label="減一後">→</b><span><small>${esc(d.variable)}</small><strong>${esc(d.after)}</strong></span></div>`;
   const reset=stage(`<circle cx="${px}" cy="${py}" r="36" fill="#fff0bd" stroke="#126e61" stroke-width="4" stroke-dasharray="7 5"/>`+image(d.actor,px-36,py-36,72,72),`${d.actorName}回到起點 x ${x}，y ${y}`);
   body=`<div class="diagram-sequence diagram-three">${panel(1,d.labels[0],actors)}${panel(2,d.labels[1],values)}${panel(3,d.labels[2],reset+`<p class="diagram-coordinate">起點（${x}，${y}）</p>`)}</div>`;
+ }else if(d.kind==='shooter'){
+  // 射擊遊戲圖解：座標用 Scratch 舞台（中心 0,0）。小鳥造型中心 (130,110)、大小 35、面朝 0 度。
+  const at=(x,y)=>[240+x,180-y];
+  const bird=(x=0,y=-125)=>{const [cx,cy]=at(x,y);return `<g transform="rotate(-90 ${cx} ${cy})">${image(d.bird,cx-130*.35,cy-110*.35,260*.35,220*.35)}</g>`;};
+  const sprite=(name,x,y,w=64,h=64,ox=32,oy=32)=>{const [cx,cy]=at(x,y);return image(name,cx-ox,cy-oy,w,h);};
+  const enemy=(i,x,y)=>sprite(d.enemies[i],x,y),bullet=(x,y)=>sprite(d.bullet,x,y,24,42,12,14);
+  const text=(x,y,t)=>`<text x="${x}" y="${y}" font-size="23" font-weight="bold" fill="#163f45" stroke="white" stroke-width="5" paint-order="stroke">${esc(t)}</text>`;
+  const line=(x1,y1,x2,y2)=>`<path d="M${x1} ${y1}L${x2} ${y2}" stroke="#ad3457" stroke-width="4" stroke-dasharray="8 6"/>`;
+  const monitor=(label,n)=>`<rect x="12" y="12" width="150" height="34" rx="8" fill="white" stroke="#e49028" stroke-width="3"/>${text(20,37,label+' '+n)}`;
+  const frame=(n,title,svg)=>panel(n,title,stage(svg,title));
+  let panels=[],cols='diagram-three';
+  if(d.scene==='falling')panels=[
+   frame(1,'本體隱藏，負責製造',`<g opacity=".25">${enemy(0,0,140)}</g>`+bird()+text(150,50,'← 淡色＝隱藏的本體')),
+   frame(2,'分身從上方隨機出現',enemy(0,-150,150)+enemy(1,40,110)+enemy(0,170,40)+arrow(90,70,90,150)+arrow(280,110,280,190)+bird()+text(15,345,'x 隨機，y 從 185 出發')),
+   frame(3,'y＜−170，刪除分身',enemy(1,70,-150)+line(0,350,480,350)+bird(-120)+text(150,300,'掉到最下面就刪除'))];
+  else if(d.scene==='hit')panels=[
+   frame(1,'子彈往上飛',enemy(0,0,130)+bullet(0,30)+bullet(0,-50)+arrow(270,250,270,130)+bird()),
+   frame(2,'碰到敵人',enemy(0,0,130)+bullet(0,105)+bird()+text(70,110,'碰到了！')),
+   frame(3,'換成爆炸，分數加 1',sprite(d.burst,0,130)+bird()+monitor('分數',1))];
+  else if(d.scene==='life'){cols='diagram-two';panels=[
+   frame(1,'撞到小鳥：生命減 1',enemy(1,20,-95)+bird()+monitor('生命',2)+text(250,200,'生命 3 → 2')),
+   frame(2,'生命＜1：廣播遊戲結束',image(d.over,0,0,480,360)+monitor('生命',0)+text(120,300,'所有角色一起收工'))];}
+  else if(d.scene==='item'){cols='diagram-two';panels=[
+   frame(1,'造型 1 禮物：加 5 分',sprite(d.items[0],0,-60)+sprite(d.plus[0],70,-30)+bird()+monitor('分數','+5')),
+   frame(2,'造型 2 拐杖糖：加 3 分',sprite(d.items[1],0,-60)+sprite(d.plus[1],70,-30)+bird()+monitor('分數','+3'))];}
+  else throw Error('未知射擊遊戲圖解：'+d.scene);
+  body=`<div class="diagram-sequence ${cols}">${panels.join('')}</div><p class="diagram-coordinate">教學示意：箭頭、虛線與標籤不會出現在遊戲中。</p>`;
  }else throw Error('未知圖解類型：'+d.kind);
  const figure=document.createElement('figure');figure.className='lesson-diagram';figure.dataset.kind=d.kind;
  figure.innerHTML=`<h3>程式小圖解</h3>${body}<figcaption>${esc(d.caption)}</figcaption>`;

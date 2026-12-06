@@ -1,0 +1,106 @@
+{
+  "id": "xmas-shooter",
+  "version": 1,
+  "title": "聖誕小鳥射擊",
+  "summary": "左右移動、發射星星，打倒雪球怪和搗蛋烏鴉，接住禮物拿高分！",
+  "audience": "國小四年級",
+  "duration": "4 節課，每節 40 分鐘",
+  "topics": [
+    "分身",
+    "廣播",
+    "偵測與碰撞",
+    "變數：分數與生命",
+    "換造型",
+    "隨機"
+  ],
+  "cover": "assets/robin_1.svg",
+  "project": "project.sb3",
+  "lessonData": "lesson-data.js",
+  "scripts": "scripts.json",
+  "content": "content.json",
+  "game": "game.html",
+  "tutorial": "tutorial.html",
+  "materials": {
+    "characters": [
+      [
+        "robin_1.svg",
+        "小鳥｜造型 1"
+      ],
+      [
+        "robin_2.svg",
+        "小鳥｜造型 2"
+      ],
+      [
+        "snowball.svg",
+        "敵人造型 1｜雪球怪"
+      ],
+      [
+        "crow.svg",
+        "敵人造型 2｜搗蛋烏鴉"
+      ],
+      [
+        "burst.svg",
+        "敵人造型 3｜爆炸"
+      ],
+      [
+        "bullet.svg",
+        "子彈｜星星"
+      ],
+      [
+        "gift.svg",
+        "道具造型 1｜禮物"
+      ],
+      [
+        "candy.svg",
+        "道具造型 2｜拐杖糖"
+      ],
+      [
+        "plus5.svg",
+        "道具造型 3｜+5"
+      ],
+      [
+        "plus3.svg",
+        "道具造型 4｜+3"
+      ]
+    ],
+    "gameover": [
+      [
+        "gameover_text.svg",
+        "GAME OVER 範例｜學生自己設計"
+      ]
+    ]
+  },
+  "player": {
+    "width": 480,
+    "height": 360,
+    "fps": 30,
+    "turbo": false,
+    "compiler": false,
+    "interpolation": false
+  },
+  "startLabel": "⚑ 綠旗開始",
+  "readyMessage": "按綠旗開始。← → 移動，按住空白鍵射擊。需使用鍵盤。",
+  "runningMessage": "← → 移動、空白鍵射擊；被撞 3 次就結束。按綠旗重玩。",
+  "stoppedMessage": "已停止。按綠旗或重新開始再玩一次。",
+  "sourceNote": "本課的角色、背景、音效與背景音樂皆為本課程原創素材，可在課堂中自由使用與修改。",
+  "scriptLabels": [
+    "綠旗、初始化與左右移動",
+    "拍翅膀",
+    "按空白鍵發射",
+    "遊戲結束",
+    "本體隱藏、製造分身",
+    "分身掉落、被打中、撞到小鳥",
+    "遊戲結束",
+    "本體隱藏",
+    "分身往上飛",
+    "遊戲結束",
+    "背景音樂（起始專案已寫好）",
+    "遊戲結束停音樂",
+    "開始時隱藏",
+    "收到遊戲結束就出現",
+    "本體隱藏、製造分身",
+    "分身掉落、吃到加分",
+    "遊戲結束"
+  ],
+  "keyboardInput": true
+}
