@@ -18,7 +18,7 @@ export async function mountTutorial(url){
   intro.querySelector('p:not([class])').innerHTML=`適合${esc(tutorialMeta.audience)} · ${esc(tutorialMeta.duration)}<br>本課會用到：${c.topics.map(esc).join('、')}。`;
   const note=document.createElement('p');note.className='note';note.textContent=tutorialMeta.note;intro.append(note);
   const plans=document.createElement('details');plans.className='session-overview';const planTitle=stages.length===3?'三節課安排':`${stages.length} 節課安排`;plans.setAttribute('aria-label',planTitle);
-  plans.innerHTML=`<summary>查看${planTitle}（每節 40 分鐘）</summary><div class="session-plans">`+tutorialMeta.sessionPlans.map(p=>`<article class="session-plan"><h2>${esc(p.title)}</h2><p class="tag">${p.minutes} 分鐘</p><p>${esc(p.goal)}</p><ul>${p.timing.map(t=>`<li>${esc(t)}</li>`).join('')}</ul><p class="note">${esc(p.carry)}</p></article>`).join('')+'</div>';intro.after(plans);
+  plans.innerHTML=`<summary>查看${planTitle}（每節 40 分鐘）</summary><div class="session-plans">`+tutorialMeta.sessionPlans.map(p=>`<article class="session-plan"><h2>${esc(p.title)}</h2><p class="tag">${p.minutes} 分鐘</p><p>${esc(p.goal)}</p><ul>${p.timing.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>${p.outcome?`<div class="session-outcome"><p><strong>本節成果</strong>${esc(p.outcome)}</p>${p.checkpoint?`<p class="session-check">✓ 一句話檢核：${esc(p.checkpoint)}</p>`:''}</div>`:''}<p class="note">${esc(p.carry)}</p></article>`).join('')+'</div>';intro.after(plans);
  }
  const card=document.querySelector('#lesson'),nav=document.querySelector('#steps'),saved=document.querySelector('#saved');
  const progress=createProgress({...c,...tutorialMeta.progress},lessons.map(l=>l.id));let index=0;

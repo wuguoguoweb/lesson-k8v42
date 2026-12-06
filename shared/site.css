@@ -49,3 +49,4 @@
 .lesson-diagram[data-kind=flappy] .diagram-three{grid-template-columns:minmax(0,1fr)}
 @media(min-width:1100px){.lesson-diagram[data-kind=flappy] .diagram-three{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .tutorial-page .target-icons{display:inline-flex;gap:6px;margin-left:12px;vertical-align:middle}.tutorial-page .target-icons img{height:44px;width:auto;max-width:72px;object-fit:contain;background:#fff;border:1px solid #cfe3cc;border-radius:8px;padding:3px}
+.session-outcome{background:#fff7df;border-left:4px solid #e49028;border-radius:10px;padding:10px 12px;margin:10px 0}.session-outcome p{margin:0}.session-outcome strong{display:block;margin-bottom:4px;color:#8a4b00}.session-outcome .session-check{margin-top:8px;font-weight:bold;color:#126e61}
