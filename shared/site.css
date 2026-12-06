@@ -48,3 +48,4 @@
 .lesson-diagram[data-kind=flappy] .diagram-stage{overflow:hidden}
 .lesson-diagram[data-kind=flappy] .diagram-three{grid-template-columns:minmax(0,1fr)}
 @media(min-width:1100px){.lesson-diagram[data-kind=flappy] .diagram-three{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.tutorial-page .target-icons{display:inline-flex;gap:6px;margin-left:12px;vertical-align:middle}.tutorial-page .target-icons img{height:44px;width:auto;max-width:72px;object-fit:contain;background:#fff;border:1px solid #cfe3cc;border-radius:8px;padding:3px}

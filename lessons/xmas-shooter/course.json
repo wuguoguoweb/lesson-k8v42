@@ -102,5 +102,13 @@
     "分身掉落、吃到加分",
     "遊戲結束"
   ],
-  "keyboardInput": true
+  "keyboardInput": true,
+  "targetIcons": {
+    "小鳥": "robin_1.svg",
+    "敵人": "snowball.svg",
+    "子彈": "bullet.svg",
+    "道具": "gift.svg",
+    "舞台": "xmas_day.svg",
+    "GAME OVER": "gameover_icon.svg"
+  }
 }
