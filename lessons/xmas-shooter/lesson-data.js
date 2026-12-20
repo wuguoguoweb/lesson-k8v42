@@ -886,6 +886,28 @@ export const lessons=[
     ],
     "check": "道具有三段程式。先不要按綠旗測試，下面三步改完再試。",
     "kind": "prepare",
+    "diagram": {
+      "kind": "shooter",
+      "scene": "copy",
+      "background": "xmas_day.svg",
+      "bird": "robin_1.svg",
+      "enemies": [
+        "snowball.svg",
+        "crow.svg"
+      ],
+      "bullet": "bullet.svg",
+      "burst": "burst.svg",
+      "items": [
+        "gift.svg",
+        "candy.svg"
+      ],
+      "plus": [
+        "plus5.svg",
+        "plus3.svg"
+      ],
+      "over": "gameover_text.svg",
+      "caption": "把敵人的三段程式拖到道具縮圖上就能複製；再對照兩者，綠底照用、橘底要改。"
+    },
     "explanation": {
       "points": [
         "寫法很像的角色，可以複製程式再修改，比從頭拼快，也比較不會漏。",

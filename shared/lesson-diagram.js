@@ -64,6 +64,27 @@ export function renderDiagram(d,resolve){
   else if(d.scene==='item'){cols='diagram-two';panels=[
    frame(1,'造型 1 禮物：加 5 分',sprite(d.items[0],0,-60)+sprite(d.plus[0],70,-30)+bird()+monitor('分數','+5')),
    frame(2,'造型 2 拐杖糖：加 3 分',sprite(d.items[1],0,-60)+sprite(d.plus[1],70,-30)+bird()+monitor('分數','+3'))];}
+  else if(d.scene==='copy'){cols='diagram-two';
+   const card=(svg,label)=>`<svg class="diagram-stage" viewBox="0 0 480 360" role="img" aria-label="${esc(label)}"><rect width="480" height="360" fill="#f7fbff"/>${svg}</svg>`;
+   const t=(x,y,s,size=17,fill='#163f45',anchor='start')=>`<text x="${x}" y="${y}" font-size="${size}" font-weight="bold" fill="${fill}" text-anchor="${anchor}">${esc(s)}</text>`;
+   const hat=(x,y,label,color)=>`<path d="M${x} ${y+14} Q${x} ${y} ${x+30} ${y} Q${x+60} ${y} ${x+70} ${y+12} L${x+190} ${y+12} Q${x+198} ${y+12} ${x+198} ${y+20} L${x+198} ${y+40} L${x} ${y+40} Z" fill="${color}" stroke="#00000033"/>${t(x+10,y+33,label,15,'white')}`;
+   const blk=(x,y,w,color)=>`<rect x="${x}" y="${y}" width="${w}" height="22" rx="4" fill="${color}" stroke="#00000033"/>`;
+   const stack=(x,y,label,color,op=1)=>`<g opacity="${op}">${hat(x,y,label,'#FFBF00')}${blk(x,y+40,150,color)}${blk(x,y+62,120,'#FFAB19')}</g>`;
+   const thumb=(x,y,img,name,mode)=>{const stroke=mode==='sel'?'#4C97FF':mode==='target'?'#ad3457':'#c9d6e3';const dash=mode==='target'?' stroke-dasharray="7 5"':'';
+     return `<rect x="${x}" y="${y}" width="66" height="66" rx="10" fill="white" stroke="${stroke}" stroke-width="${mode?4:2}"${dash}/>${image(img,x+9,y+6,48,44)}${t(x+33,y+62,name,12,'#163f45','middle')}`;};
+   const ui=t(14,24,'程式區（敵人）',15,'#5b6b7a')+t(318,24,'角色列表',15,'#5b6b7a')
+     +`<rect x="306" y="32" width="164" height="318" rx="12" fill="#e9f1f8"/>`
+     +`<rect x="8" y="34" width="212" height="96" rx="10" fill="none" stroke="#ad3457" stroke-width="3" stroke-dasharray="7 5"/>`+stack(14,40,'當 ⚑ 被點擊','#FFAB19')+stack(14,140,'當分身產生','#9966FF')+stack(14,240,'當收到訊息 遊戲結束','#FFAB19')
+     +thumb(316,44,d.enemies[0],'敵人','sel')+thumb(394,44,d.bullet,'子彈')+thumb(316,130,d.items[0],'道具','target')+thumb(394,130,d.bird,'小鳥')
+     +arrow(222,84,312,150)+`<path d="M308 136 l-8 -6 M308 196 l-8 6 M388 136 l8 -6 M388 196 l8 6" stroke="#ad3457" stroke-width="3" stroke-linecap="round"/>`
+     +t(316,236,'拖到「道具」縮圖上，',14,'#ad3457')+t(316,256,'縮圖晃一下再放開',14,'#ad3457')
+     +t(316,292,'三段程式',14,'#163f45')+t(316,312,'一段一段拖過去',14,'#163f45')+t(316,332,'敵人的程式還在',14,'#163f45');
+   const rows=[['從上方隨機掉下來','會','會',0],['多久出現一個','0.6～1.3 秒','3～5 秒',1],['掉落速度','y −3','y −2.5',1],['被子彈打到','爆炸','不會被打',1],['碰到小鳥','扣 1 命','加 5 或 3 分',1]];
+   let cmp=image(d.enemies[0],205,8,52,52)+t(231,76,'敵人',16,'#163f45','middle')+image(d.items[0],360,8,52,52)+t(386,76,'道具',16,'#163f45','middle');
+   rows.forEach(([k,a,b,diff],i)=>{const y=90+i*52;cmp+=`<rect x="10" y="${y}" width="460" height="46" rx="8" fill="${diff?'#fff3df':'#e8f6ee'}"/>`
+     +t(22,y+29,k,16)+t(231,y+29,a,16,'#163f45','middle')+t(386,y+29,b,16,diff?'#c25e00':'#1a7f4b','middle');});
+   cmp+=t(240,354,'綠底＝一樣（照用）　橘底＝不一樣（要改）',14,'#5b6b7a','middle');
+   panels=[panel(1,'把敵人的程式複製給道具',card(ui,'把敵人的程式拖到道具縮圖上')),panel(2,'對照：哪裡一樣、哪裡不一樣',card(cmp,'敵人和道具的比較'))];}
   else throw Error('未知射擊遊戲圖解：'+d.scene);
   body=`<div class="diagram-sequence ${cols}">${panels.join('')}</div><p class="diagram-coordinate">教學示意：箭頭、虛線與標籤不會出現在遊戲中。</p>`;
  }else throw Error('未知圖解類型：'+d.kind);
