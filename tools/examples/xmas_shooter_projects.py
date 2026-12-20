@@ -78,7 +78,7 @@ def build(complete):
         # ----- 道具 -----
         I.chain(I.hat_flag(30, 30), I.add("looks_hide"), I.wait(4), I.forever(I.clone_of(), I.wait_rep(I.random(3, 5))))
         cnum = I.add("looks_costumenumbername", fields={"NUMBER_NAME": ["number", None]})
-        eat = I.if_else(I.cmp("operator_lt", cnum, 2), [I.costume_to("+5"), I.changevar(*SCORE, 5)],
+        eat = I.if_else(I.cmp("operator_equals", cnum, 1), [I.costume_to("+5"), I.changevar(*SCORE, 5)],
                         [I.costume_to("+3"), I.changevar(*SCORE, 3)])
         I.chain(I.hat_clone(30, 200), I.costume_random(1, 2, "禮物"), I.goto_xy(I.random(-200, 200), 185), I.add("looks_show"),
                 I.until(I.cmp("operator_lt", I.add("motion_yposition"), -170),
